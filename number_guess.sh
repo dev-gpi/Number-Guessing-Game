@@ -49,3 +49,18 @@ do
   fi
 done
 
+
+# Get user_id and current stats
+USER_STATS=$($PSQL "SELECT user_id, games_played, best_game FROM users WHERE username='$USERNAME'")
+echo "$USER_STATS" | while IFS="|" read USER_ID GAMES_PLAYED BEST_GAME
+do
+  NEW_GAMES_PLAYED=$(( GAMES_PLAYED + 1 ))
+  
+  # Update best_game if it's the first game or a new record
+  if [[ -z $BEST_GAME || $GUESS_COUNT -lt $BEST_GAME ]]
+  then
+    UPDATE_RESULT=$($PSQL "UPDATE users SET games_played=$NEW_GAMES_PLAYED, best_game=$GUESS_COUNT WHERE user_id=$USER_ID")
+  else
+    UPDATE_RESULT=$($PSQL "UPDATE users SET games_played=$NEW_GAMES_PLAYED WHERE user_id=$USER_ID")
+  fi
+done
