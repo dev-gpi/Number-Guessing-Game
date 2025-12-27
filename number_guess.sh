@@ -32,10 +32,10 @@ do
   read GUESS
   (( GUESS_COUNT++ ))
 
-  # Check if inputgit
-  if [[ ! $GUESS ]]
+  # Check if input is an integer
+  if [[ ! $GUESS =~ ^[0-9]+$ ]]
   then
-    echo "Guess again:"
+    echo "That is not an integer, guess again:"
   elif [[ $GUESS -eq $SECRET_NUMBER ]]
   then
     # Win condition
