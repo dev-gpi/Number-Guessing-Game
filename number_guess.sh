@@ -23,4 +23,29 @@ else
 fi
 
 
+echo "Guess the secret number between 1 and 1000:"
+GUESS_COUNT=0
+WIN=false
+
+while [ "$WIN" = false ]
+do
+  read GUESS
+  (( GUESS_COUNT++ ))
+
+  # Check if inputgit
+  if [[ ! $GUESS ]]
+  then
+    echo "Guess again:"
+  elif [[ $GUESS -eq $SECRET_NUMBER ]]
+  then
+    # Win condition
+    echo "You guessed it in $GUESS_COUNT tries. The secret number was $SECRET_NUMBER. Nice job!"
+    WIN=true
+  elif [[ $GUESS -gt $SECRET_NUMBER ]]
+  then
+    echo "It's lower than that, guess again:"
+  else
+    echo "It's higher than that, guess again:"
+  fi
+done
 
